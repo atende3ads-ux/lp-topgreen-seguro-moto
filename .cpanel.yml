@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home2/hg3ads37/topgreenseg.com.br/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -f index.html styles.css script.js .htaccess $DEPLOYPATH
+    - /bin/cp -R assets $DEPLOYPATH
