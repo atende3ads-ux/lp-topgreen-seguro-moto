@@ -2,6 +2,9 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home2/hg3ads37/topgreenseg.com.br/
+    - export LEADPATH=/home2/hg3ads37/topgreen-leads-private/
     - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -f index.html styles.css script.js .htaccess favicon.png favicon.ico $DEPLOYPATH
+    - /bin/mkdir -p -m 700 $LEADPATH
+    - /bin/cp -f index.html styles.css script.js lead.php .htaccess favicon.png favicon.ico $DEPLOYPATH
+    - /bin/cp -f private/lead-lib.php private/retry-leads.php $LEADPATH
     - /bin/cp -R assets $DEPLOYPATH

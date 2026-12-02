@@ -1,4 +1,4 @@
-/* Top Green Seguros · LP Seguro de Moto (protótipo) */
+/* Top Green Seguros · LP Seguro de Moto */
 (function () {
   // Número do WhatsApp da Top Green (DDI+DDD+número, só dígitos): (11) 97267-0111
   const WHATSAPP_NUMBER = '5511972670111';
@@ -88,9 +88,55 @@
 
   const motoTxt = () => `${marca.value === 'Outra' ? '' : marca.value + ' '}${modelo.value} ${ano.value}`.trim();
 
-  form.addEventListener('submit', (e) => {
+  const submitButton = form.querySelector('button[type="submit"]');
+  const status = $('#quoteStatus');
+  const params = new URLSearchParams(location.search);
+  let submissionId = null;
+  let sending = false;
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!check([nome, whats, marca, modelo, ano])) return;
+    if (sending || !check([nome, whats, marca, modelo, ano])) return;
+    if (!submissionId) submissionId = crypto.randomUUID();
+    sending = true;
+    submitButton.disabled = true;
+    status.textContent = 'Enviando seus dados…';
+    const payload = {
+      submission_id: submissionId,
+      nome: nome.value.trim(),
+      whats: whats.value,
+      marca: marca.value,
+      modelo: modelo.value,
+      ano: ano.value,
+      website: form.elements.website.value,
+      utm_source: params.get('utm_source') || '',
+      utm_medium: params.get('utm_medium') || '',
+      utm_campaign: params.get('utm_campaign') || '',
+      utm_content: params.get('utm_content') || '',
+    };
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 20000);
+      let response;
+      try {
+        response = await fetch('/lead.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+      } finally {
+        clearTimeout(timeout);
+      }
+      const result = await response.json();
+      if (!response.ok || result.saved !== true) throw new Error('save_failed');
+    } catch (_error) {
+      status.textContent = 'Não foi possível enviar agora. Confira sua conexão e tente novamente.';
+      submitButton.disabled = false;
+      sending = false;
+      return;
+    }
+    status.textContent = '';
     trackLead('lead_form_completed', 'quote_form');
     const msg = `${WHATSAPP_MSG}\n\nNome: ${nome.value.trim()}\nMoto: ${motoTxt()}`;
     const done = $('.quote__done');
@@ -99,8 +145,8 @@
     done.querySelector('[data-whats-quote]').href = waLink(msg);
     $('.quote__fields').hidden = true;
     done.classList.add('is-active');
-    // Protótipo: aqui entra o envio do lead (CRM / webhook) antes da confirmação.
-    setTimeout(() => { done.classList.add('is-ready'); quote.classList.add('is-done'); }, 1400);
+    done.classList.add('is-ready');
+    quote.classList.add('is-done');
   });
 
   // ---------- Barra fixa mobile ----------
