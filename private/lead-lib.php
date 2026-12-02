@@ -25,9 +25,16 @@ function tg_config(): ?array
     $path = tg_private_dir() . '/config.php';
     if (!is_file($path)) return null;
     $config = require $path;
-    if (!is_array($config) || empty($config['webhook_url']) || empty($config['token'])) return null;
-    $url = parse_url($config['webhook_url']);
-    if (!$url || ($url['scheme'] ?? '') !== 'https' || ($url['host'] ?? '') !== 'script.google.com') return null;
+    if (!is_array($config)) return null;
+    if (!empty($config['make_webhook_url'])) {
+        $url = parse_url($config['make_webhook_url']);
+        if (!$url || ($url['scheme'] ?? '') !== 'https' ||
+            !preg_match('/^hook\.[a-z0-9-]+\.make\.com$/', $url['host'] ?? '')) return null;
+    } else {
+        if (empty($config['webhook_url']) || empty($config['token'])) return null;
+        $url = parse_url($config['webhook_url']);
+        if (!$url || ($url['scheme'] ?? '') !== 'https' || ($url['host'] ?? '') !== 'script.google.com') return null;
+    }
     return $config;
 }
 
@@ -96,6 +103,14 @@ function tg_send_to_sheet(array $lead, array $config): bool
         ($result['id'] ?? '') === $lead['id'];
 }
 
+function tg_send_to_make(array $lead, array $config): bool
+{
+    $body = json_encode(['source' => 'lp'] + $lead, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($body === false) return false;
+    [$status, $response] = tg_http($config['make_webhook_url'], $body);
+    return $status === 200 && trim($response) === 'Accepted';
+}
+
 function tg_deliver_pending(string $path, array $config): bool
 {
     $handle = @fopen($path, 'rb');
@@ -104,7 +119,10 @@ function tg_deliver_pending(string $path, array $config): bool
         return false;
     }
     $lead = json_decode(stream_get_contents($handle), true);
-    $sent = is_array($lead) && isset($lead['id']) && tg_send_to_sheet($lead, $config);
+    $sent = is_array($lead) && isset($lead['id']) &&
+        (!empty($config['make_webhook_url'])
+            ? tg_send_to_make($lead, $config)
+            : tg_send_to_sheet($lead, $config));
     if ($sent) {
         $target = tg_private_dir() . '/archive/' . basename($path);
         $sent = rename($path, $target);
