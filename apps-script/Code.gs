@@ -67,7 +67,7 @@ function doPost(e) {
       sheet.appendRow([
         nextNumber,
         topgreenText_(lead.nome, 120),
-        '+55' + phone,
+        topgreenText_('+55' + phone, 20),
         'LP Top Green (site)',
         isNaN(receivedAt.getTime()) ? new Date() : receivedAt,
         '', '', '', '', '', '', '',
