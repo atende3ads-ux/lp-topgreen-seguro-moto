@@ -9,7 +9,16 @@
     return WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${t}` : `https://api.whatsapp.com/send?text=${t}`;
   };
 
+  const trackLead = (event, source) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event, lead_source: source });
+  };
+
   document.querySelectorAll('[data-whats]').forEach((a) => { a.href = waLink(WHATSAPP_MSG); });
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[data-whats], a[data-whats-quote]');
+    if (link) trackLead('whatsapp_lead_click', link.hasAttribute('data-whats-quote') ? 'quote_form' : 'direct_cta');
+  });
 
   // ---------- Marcas e modelos (foco 125 a 300 cc) ----------
   const MOTOS = {
@@ -82,6 +91,7 @@
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!check([nome, whats, marca, modelo, ano])) return;
+    trackLead('lead_form_completed', 'quote_form');
     const msg = `${WHATSAPP_MSG}\n\nNome: ${nome.value.trim()}\nMoto: ${motoTxt()}`;
     const done = $('.quote__done');
     done.querySelector('[data-nome]').textContent = nome.value.trim().split(' ')[0];
