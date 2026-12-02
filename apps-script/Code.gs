@@ -51,9 +51,24 @@ function doPost(e) {
       }
 
       const receivedAt = new Date(String(lead.received_at || ''));
-      const previousNumber = Number(sheet.getRange(lastRow, 1).getValue());
-      const nextNumber = Number.isFinite(previousNumber) && previousNumber > 0
-        ? previousNumber + 1 : lastRow + 1;
+      // O CRM já tem linhas numeradas e formatadas. getLastRow() inclui essas
+      // linhas vazias; appendRow() colocaria o lead depois de todas elas.
+      const existingRows = lastRow > 2
+        ? sheet.getRange(3, 2, lastRow - 2, 12).getValues() : [];
+      const emptyIndex = existingRows.findIndex(row => row.every(value => value === '' || value === null));
+      const targetRow = emptyIndex < 0 ? lastRow + 1 : emptyIndex + 3;
+      if (targetRow > sheet.getMaxRows()) sheet.insertRowAfter(sheet.getMaxRows());
+      if (targetRow > lastRow && lastRow >= 3) {
+        const source = sheet.getRange(lastRow, 1, 1, 13);
+        const target = sheet.getRange(targetRow, 1, 1, 13);
+        source.copyTo(target, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+        source.copyTo(target, SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
+      }
+      if (!sheet.getRange(targetRow, 1).getValue()) {
+        const previousNumber = Number(sheet.getRange(targetRow - 1, 1).getValue());
+        sheet.getRange(targetRow, 1).setValue(Number.isFinite(previousNumber) && previousNumber > 0
+          ? previousNumber + 1 : targetRow);
+      }
       const notes = [
         'ID do lead: ' + id,
         'Moto: ' + [lead.marca, lead.modelo, lead.ano].map(v => topgreenText_(v, 80)).join(' '),
@@ -64,19 +79,13 @@ function doPost(e) {
         'UTM campaign: ' + topgreenText_(lead.utm_campaign, 150),
         'UTM content: ' + topgreenText_(lead.utm_content, 150),
       ].join('\n');
-      sheet.appendRow([
-        nextNumber,
+      sheet.getRange(targetRow, 2, 1, 4).setValues([[
         topgreenText_(lead.nome, 120),
         topgreenText_('+55' + phone, 20),
         'LP Top Green (site)',
         isNaN(receivedAt.getTime()) ? new Date() : receivedAt,
-        '', '', '', '', '', '', '',
-        notes,
-      ]);
-      if (lastRow >= 3) {
-        sheet.getRange(lastRow, 1, 1, 13).copyTo(
-          sheet.getRange(lastRow + 1, 1, 1, 13), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
-      }
+      ]]);
+      sheet.getRange(targetRow, 13).setValue(notes);
       SpreadsheetApp.flush();
       return topgreenJson_({ ok: true, id: id, duplicate: false });
     } finally {
