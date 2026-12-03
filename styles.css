@@ -562,6 +562,7 @@ button, input, select { font: inherit; }
 .final__inner .eyebrow { justify-content: center; }
 .final__title { margin-top: 4px; }
 .footer__contact li { display: flex; gap: 8px; align-items: flex-start; }
+.footer__contact a { min-width: 0; overflow-wrap: anywhere; }
 .footer__contact i, .footer__whats i { font-size: 18px; color: var(--green); flex: none; margin-top: 2px; }
 .footer__whats i { color: var(--dark); margin-top: 0; }
 .footer__partner { margin-top: 18px; }
