@@ -25,10 +25,33 @@ function tg_config(): ?array
     $path = tg_private_dir() . '/config.php';
     if (!is_file($path)) return null;
     $config = require $path;
-    if (!is_array($config) || empty($config['webhook_url']) || empty($config['token'])) return null;
-    $url = parse_url($config['webhook_url']);
-    if (!$url || ($url['scheme'] ?? '') !== 'https' || ($url['host'] ?? '') !== 'script.google.com') return null;
+    if (!is_array($config)) return null;
+    $hasSheet = !empty($config['webhook_url']) || !empty($config['token']);
+    $hasMake = !empty($config['make_webhook_url']);
+    if (!$hasSheet && !$hasMake) return null;
+    if ($hasSheet) {
+        if (empty($config['webhook_url']) || empty($config['token'])) return null;
+        $url = parse_url($config['webhook_url']);
+        if (!$url || ($url['scheme'] ?? '') !== 'https' || ($url['host'] ?? '') !== 'script.google.com') return null;
+    }
+    if ($hasMake) {
+        $url = parse_url($config['make_webhook_url']);
+        if (!$url || ($url['scheme'] ?? '') !== 'https' ||
+            !preg_match('/^hook\.[a-z0-9-]+\.make\.com$/', $url['host'] ?? '')) return null;
+    }
     return $config;
+}
+
+/**
+ * Destinos ligados no config.php, na ordem de envio. O Make vem primeiro
+ * porque é ele que dispara o WhatsApp do controle de leads.
+ */
+function tg_destinations(array $config): array
+{
+    $destinations = [];
+    if (!empty($config['make_webhook_url'])) $destinations['make'] = 'tg_send_to_make';
+    if (!empty($config['webhook_url'])) $destinations['sheet'] = 'tg_send_to_sheet';
+    return $destinations;
 }
 
 function tg_response(int $status, array $body): void
@@ -47,6 +70,12 @@ function tg_clean_string($value, int $max): string
     $value = trim($value);
     if ($value === '' || strlen($value) > $max || preg_match('/[\x00-\x1f\x7f]/', $value)) return '';
     return $value;
+}
+
+function tg_clean_page_url($value): string
+{
+    $url = tg_clean_string($value, 500);
+    return preg_match('#^https://(www\.)?topgreenseg\.com\.br/#', $url) ? $url : '';
 }
 
 function tg_http(string $url, ?string $body): array
@@ -96,20 +125,79 @@ function tg_send_to_sheet(array $lead, array $config): bool
         ($result['id'] ?? '') === $lead['id'];
 }
 
+/** Monta o JSON no formato combinado para o cenário de leads da LP no Make. */
+function tg_make_payload(array $lead): array
+{
+    try {
+        $createdAt = (new DateTimeImmutable((string) ($lead['received_at'] ?? 'now')))
+            ->setTimezone(new DateTimeZone('America/Sao_Paulo'))
+            ->format('c');
+    } catch (Exception $e) {
+        $createdAt = gmdate('c');
+    }
+    $payload = [
+        'lead_id' => (string) $lead['id'],
+        'created_at' => $createdAt,
+        'nome' => (string) ($lead['nome'] ?? ''),
+        'whats' => '55' . preg_replace('/\D/', '', (string) ($lead['whats'] ?? '')),
+        'marca' => (string) ($lead['marca'] ?? ''),
+        'modelo' => (string) ($lead['modelo'] ?? ''),
+        'ano' => (int) ($lead['ano'] ?? 0),
+    ];
+    // Sempre enviados (vazios quando não houver), para o Make manter a mesma estrutura.
+    foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'page_url'] as $key) {
+        $payload[$key] = (string) ($lead[$key] ?? '');
+    }
+    return $payload;
+}
+
+function tg_send_to_make(array $lead, array $config): bool
+{
+    $body = json_encode(tg_make_payload($lead), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($body === false) return false;
+    [$status] = tg_http($config['make_webhook_url'], $body);
+    return $status >= 200 && $status < 300;
+}
+
+/**
+ * Envia o lead para cada destino ligado que ainda não o recebeu. O que já foi
+ * entregue fica anotado no próprio arquivo pendente, para que uma nova tentativa
+ * (retry-leads.php) não duplique o lead no destino que já deu certo.
+ */
 function tg_deliver_pending(string $path, array $config): bool
 {
-    $handle = @fopen($path, 'rb');
+    $handle = @fopen($path, 'r+b');
     if ($handle === false || !flock($handle, LOCK_EX | LOCK_NB)) {
         if (is_resource($handle)) fclose($handle);
         return false;
     }
     $lead = json_decode(stream_get_contents($handle), true);
-    $sent = is_array($lead) && isset($lead['id']) && tg_send_to_sheet($lead, $config);
-    if ($sent) {
-        $target = tg_private_dir() . '/archive/' . basename($path);
-        $sent = rename($path, $target);
+    $done = false;
+    if (is_array($lead) && isset($lead['id'])) {
+        $delivered = is_array($lead['delivered'] ?? null) ? $lead['delivered'] : [];
+        unset($lead['delivered']);
+        $destinations = tg_destinations($config);
+        $changed = false;
+        foreach ($destinations as $name => $send) {
+            if (!empty($delivered[$name])) continue;
+            if ($send($lead, $config)) {
+                $delivered[$name] = true;
+                $changed = true;
+            }
+        }
+        if ($changed) {
+            $serialized = json_encode($lead + ['delivered' => $delivered], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            if ($serialized !== false) {
+                ftruncate($handle, 0);
+                rewind($handle);
+                fwrite($handle, $serialized);
+                fflush($handle);
+            }
+        }
+        $done = array_diff_key($destinations, array_filter($delivered)) === [] &&
+            rename($path, tg_private_dir() . '/archive/' . basename($path));
     }
     flock($handle, LOCK_UN);
     fclose($handle);
-    return $sent;
+    return $done;
 }

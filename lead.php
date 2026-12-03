@@ -43,6 +43,9 @@ $lead = [
     'utm_medium' => tg_clean_string($data['utm_medium'] ?? null, 150),
     'utm_campaign' => tg_clean_string($data['utm_campaign'] ?? null, 150),
     'utm_content' => tg_clean_string($data['utm_content'] ?? null, 150),
+    'utm_term' => tg_clean_string($data['utm_term'] ?? null, 150),
+    'gclid' => tg_clean_string($data['gclid'] ?? null, 255),
+    'page_url' => tg_clean_page_url($data['page_url'] ?? null),
 ];
 
 $pending = tg_private_dir() . '/pending/' . $id . '.json';
@@ -60,5 +63,5 @@ if (!is_file($pending) && !is_file($archived)) {
     }
 }
 
-$synced = is_file($archived) || tg_deliver_pending($pending, $config);
-tg_response($synced ? 200 : 202, ['ok' => true, 'saved' => true, 'sheet_synced' => $synced]);
+$delivered = is_file($archived) || tg_deliver_pending($pending, $config);
+tg_response($delivered ? 200 : 202, ['ok' => true, 'saved' => true, 'delivered' => $delivered]);
