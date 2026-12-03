@@ -3,7 +3,7 @@
  * Leads da LP Top Green. Projeto vinculado ao CRM 2026 da Top Green.
  */
 
-const TOPGREEN_SHEET = '2026';
+const TOPGREEN_SHEET = 'Leads LP Top Green';
 const TOPGREEN_TOKEN_PROPERTY = 'TOPGREEN_WEBHOOK_TOKEN';
 
 function topgreenJson_(value) {

@@ -60,5 +60,5 @@ if (!is_file($pending) && !is_file($archived)) {
     }
 }
 
-$delivered = is_file($archived) || tg_deliver_pending($pending, $config);
-tg_response($delivered ? 200 : 202, ['ok' => true, 'saved' => true, 'queued' => $delivered]);
+$synced = is_file($archived) || tg_deliver_pending($pending, $config);
+tg_response($synced ? 200 : 202, ['ok' => true, 'saved' => true, 'sheet_synced' => $synced]);
