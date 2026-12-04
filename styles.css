@@ -206,6 +206,9 @@ button, input, select { font: inherit; }
 .quote__or { display: flex; align-items: center; gap: 12px; color: var(--gray); font-size: 13px; margin: 14px 0; }
 .quote__or::before, .quote__or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .quote__legal { font-size: 12px; color: var(--gray); text-align: center; margin-top: 12px; }
+.quote__honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.quote__status { min-height: 1.5em; margin-top: 10px; color: #a42c2c; font-size: 13px; line-height: 1.4; text-align: center; }
+.quote__form button:disabled { opacity: .7; cursor: wait; }
 .quote__loader { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; }
 .quote__loader span { width: 12px; height: 12px; border-radius: 50%; background: var(--green); animation: bounce 1s infinite ease-in-out; }
 .quote__loader span:nth-child(2) { animation-delay: .15s; }
@@ -559,6 +562,7 @@ button, input, select { font: inherit; }
 .final__inner .eyebrow { justify-content: center; }
 .final__title { margin-top: 4px; }
 .footer__contact li { display: flex; gap: 8px; align-items: flex-start; }
+.footer__contact a { min-width: 0; overflow-wrap: anywhere; }
 .footer__contact i, .footer__whats i { font-size: 18px; color: var(--green); flex: none; margin-top: 2px; }
 .footer__whats i { color: var(--dark); margin-top: 0; }
 .footer__partner { margin-top: 18px; }
@@ -629,3 +633,19 @@ button, input, select { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* =========================================================
+   v2 · ajustes de 17/11 (Willy)
+   ========================================================= */
+/* 5 coberturas: 3 + 2 centralizadas */
+.cover-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.cover-grid > .cover { flex: 0 1 calc((100% - 36px) / 3); }
+@media (max-width: 1024px) { .cover-grid > .cover { flex-basis: calc((100% - 18px) / 2); } }
+@media (max-width: 720px)  { .cover-grid > .cover { flex-basis: 100%; } }
+
+/* Selo Empresa verificada com logo da Suhai */
+.why--ra { gap: 20px; }
+.why--ra .ra__txt { align-items: flex-start; }
+.why--ra .ra__suhai { width: 96px; height: auto; margin-bottom: 10px; }
+.why--ra .ra__txt strong { font-size: 24px; margin-top: 0; }
+.why--ra .ra__txt small { margin-top: 4px; }

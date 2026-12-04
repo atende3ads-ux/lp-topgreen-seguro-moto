@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://topgreenseg.com.br%{REQUEST_URI} [R=301,L]

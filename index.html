@@ -1,20 +1,28 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MCDZMCRJ');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seguro de Moto Suhai a partir de R$ 49,90 por mês | Top Green Seguros</title>
-<meta name="description" content="Seguro Suhai para motos de baixa cilindrada, inclusive usadas para trabalho e entregas. Informe sua moto e receba o valor da cotação pelo WhatsApp.">
-<meta name="robots" content="noindex, nofollow"><!-- protótipo: remover na publicação final -->
+<meta name="description" content="Seguro Suhai para motos, inclusive usadas para trabalho e entregas. Informe sua moto e receba o valor para cotação pelo WhatsApp.">
+<link rel="canonical" href="https://topgreenseg.com.br/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/icons/Phosphor-Fill.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/icons/phosphor-fill.css">
 <link rel="preload" as="image" href="assets/asfalto.webp">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261202-leads">
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCDZMCRJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <header class="topbar">
   <div class="wrap topbar__inner">
@@ -43,7 +51,7 @@
           <span class="hero__title-big">R$&nbsp;49,90 <small>por mês</small></span>
         </h1>
         <div class="hero__box">
-          Seguro Suhai para motos de baixa cilindrada, inclusive usadas para trabalho e entregas. Informe sua moto e receba o valor da cotação pelo WhatsApp.
+          Seguro Suhai para motos, inclusive usadas para trabalho e entregas. Informe sua moto e receba o valor para cotação pelo WhatsApp.
         </div>
         <div class="hero__seal">
           <img src="assets/suhai-branca.png" alt="Suhai Seguradora" width="120" height="52">
@@ -56,7 +64,7 @@
           <div class="quote__fields" data-step="form">
             <label class="field">
               <span>Nome</span>
-              <input name="nome" id="nome" autocomplete="given-name" required>
+              <input name="nome" id="nome" autocomplete="name" maxlength="120" required>
             </label>
             <label class="field">
               <span>WhatsApp</span>
@@ -80,9 +88,12 @@
                 <select name="ano" id="ano" required></select>
               </label>
             </div>
+            <div class="quote__honeypot" aria-hidden="true"><label>Site <input name="website" tabindex="-1" autocomplete="off"></label></div>
             <button type="submit" class="btn btn--primary btn--block">
               <img src="assets/icon-cotacao.svg" alt="" width="22" height="22"> Cotar agora
             </button>
+            <p class="quote__legal">Usaremos seus dados para entrar em contato sobre esta cotação.</p>
+            <p class="quote__status" id="quoteStatus" role="status" aria-live="polite"></p>
           </div>
 
           <div class="quote__done" data-step="done" aria-live="polite">
@@ -103,7 +114,7 @@
         </a>
         <div class="quote__notes">
           <p><i class="ph-fill ph-tag"></i> A partir de R$ 49,90/mês. O valor final varia conforme modelo, ano, região e coberturas contratadas.</p>
-          <p><i class="ph-fill ph-map-pin"></i> Atendimento para São Paulo Metropolitana, Rio de Janeiro e Minas Gerais.</p>
+          <p><i class="ph-fill ph-map-pin"></i> Atendimento em todo Brasil</p>
         </div>
       </div>
     </div>
@@ -129,6 +140,11 @@
           <span class="ico"><i class="ph-fill ph-motorcycle"></i></span>
           <h3>Perda total (PT)</h3>
           <p>Cobre situações em que a moto sofre danos irreparáveis decorrentes de colisão, incêndio ou alagamento, conforme as condições contratadas.</p>
+        </article>
+        <article class="cover">
+          <span class="ico"><i class="ph-fill ph-shield-check"></i></span>
+          <h3>Cobertura Completa</h3>
+          <p>Nossa opção mais ampla. Reúne, em um só plano, proteção contra roubo e furto, perda total e também cobre o conserto da sua moto em batidas menores.</p>
         </article>
         <article class="cover">
           <span class="ico"><i class="ph-fill ph-users-three"></i></span>
@@ -168,7 +184,7 @@
       <ul class="price__list">
         <li><span class="ico"><i class="ph-fill ph-moped"></i></span><div><strong>Modelo</strong>Uma CG, Biz, Bros ou Fazer pode ter um valor diferente.</div></li>
         <li><span class="ico"><i class="ph-fill ph-calendar-blank"></i></span><div><strong>Ano</strong>O ano da moto também entra na análise.</div></li>
-        <li><span class="ico"><i class="ph-fill ph-map-pin"></i></span><div><strong>Região</strong>São Paulo, Rio de Janeiro e Minas Gerais têm perfis de risco diferentes. As coberturas escolhidas também podem alterar o valor final. Por isso, a cotação mostra o preço específico para a sua moto.</div></li>
+        <li><span class="ico"><i class="ph-fill ph-map-pin"></i></span><div><strong>Região</strong>O valor do seguro é conforme a região de risco e coberturas contratadas.</div></li>
       </ul>
     </div>
     <div class="wrap section__cta">
@@ -242,8 +258,8 @@
         <li>
           <div class="steps__top"><span class="ico"><i class="ph-fill ph-shield-check"></i></span><span class="steps__n">03</span></div>
           <h3>Escolha o plano e faça a contratação</h3>
-          <p>O pagamento pode ser feito em até 12x, conforme as condições da proposta.</p>
-          <p class="steps__note">Primeira parcela em boleto, com vencimento em 3 dias.</p>
+          <p>O pagamento pode ser feito em até 12&nbsp;x conforme condições da proposta.</p>
+          <p class="steps__note">Através de boleto ou cartão de crédito.</p>
         </li>
       </ol>
       <div class="section__cta">
@@ -266,11 +282,6 @@
           <img src="assets/topgreen-dark.svg" alt="Top Green" width="118" height="30">
           <img src="assets/seguros-dark.svg" alt="Seguros" width="95" height="31">
         </span>
-        <p class="trust__sub">Corretora integrante do Grupo Continental</p>
-        <dl class="trust__data">
-          <div><dt>SUSEP</dt><dd>202102432</dd></div>
-          <div><dt>CNPJ</dt><dd><span class="pending">a definir</span></dd></div>
-        </dl>
       </div>
     </div>
   </section>
@@ -287,13 +298,17 @@
       </header>
       <div class="why-grid">
         <article class="why"><span class="ico"><i class="ph-fill ph-moped"></i></span><h3>Aceita diferentes perfis de moto</h3><p>A Suhai trabalha com diferentes modelos, anos, cilindradas e formas de uso, inclusive motos usadas para trabalho.</p></article>
-        <article class="why"><span class="ico"><i class="ph-fill ph-sliders-horizontal"></i></span><h3>Você escolhe as coberturas</h3><p>Roubo e furto, perda total, danos a terceiros e assistência 24h podem ser combinados conforme as opções disponíveis para a contratação.</p></article>
+        <article class="why"><span class="ico"><i class="ph-fill ph-sliders-horizontal"></i></span><h3>Você escolhe as coberturas</h3><p>Roubo e furto, perda total, cobertura completa, danos a terceiros e assistência 24h podem ser combinados conforme as opções disponíveis para a contratação.</p></article>
         <article class="why"><span class="ico"><i class="ph-fill ph-file-text"></i></span><h3>Você sabe o que está contratando</h3><p>A proposta apresenta o valor e as coberturas disponíveis antes da contratação.</p></article>
         <article class="why"><span class="ico"><i class="ph-fill ph-device-mobile"></i></span><h3>Contratação digital</h3><p>A cotação e as etapas da contratação podem ser resolvidas sem depender de atendimento presencial.</p></article>
         <article class="why"><span class="ico"><i class="ph-fill ph-headset"></i></span><h3>Atendimento especializado</h3><p>A Top Green acompanha a cotação e ajuda a entender as opções disponíveis para a sua moto.</p></article>
         <article class="why why--ra" role="img" aria-label="Suhai: Empresa verificada no Reclame Aqui">
           <img src="assets/ra-empresa-verificada.svg" alt="" width="84" height="85" class="ra__seal">
-          <div class="ra__txt"><small>Reclame Aqui</small><strong>Empresa verificada</strong></div>
+          <div class="ra__txt">
+            <img src="assets/suhai-branca.png" alt="Suhai Seguradora" width="110" height="48" class="ra__suhai">
+            <strong>Empresa verificada</strong>
+            <small>no Reclame Aqui</small>
+          </div>
         </article>
       </div>
       <div class="section__cta">
@@ -315,12 +330,8 @@
           <p>Porque R$ 49,90 é o valor inicial. Modelo, ano, região e coberturas contratadas influenciam o preço da sua cotação.</p>
         </details>
         <details>
-          <summary>O que acontece se roubarem ou furtarem minha moto?</summary>
-          <p>Se o evento estiver coberto e a moto não for recuperada, a indenização segue as condições previstas na apólice.</p>
-        </details>
-        <details>
           <summary>Cobre batida?</summary>
-          <p>Roubo e furto não incluem automaticamente qualquer dano causado por colisão.</p>
+          <p>Roubo e furto não incluem automaticamente qualquer dano causado por colisão. Para cobrir batidas, é possível contratar a cobertura completa.</p>
         </details>
         <details>
           <summary>Precisa instalar rastreador?</summary>
@@ -328,7 +339,7 @@
         </details>
         <details>
           <summary>Posso contratar se uso a moto para fazer entregas?</summary>
-          <p>Sim. Motos utilizadas por entregadores e motoboys podem ser cotadas, conforme as condições de aceitação da seguradora.</p>
+          <p>Sim, motos utilizadas por entregadores e motoboys podem ser cotadas, mas deve ser informado na cotação.</p>
         </details>
         <details>
           <summary>Moto antiga pode fazer seguro?</summary>
@@ -336,11 +347,11 @@
         </details>
         <details>
           <summary>Como posso pagar?</summary>
-          <p>O seguro pode ser parcelado em até 12x, conforme as condições apresentadas na cotação. A primeira parcela pode ser paga por boleto com vencimento em 3 dias.</p>
+          <p>O seguro pode ser parcelado em até 12&nbsp;x, conforme as condições apresentadas na cotação, através de boleto ou no cartão de crédito.</p>
         </details>
         <details>
           <summary>Qual é a relação entre a Top Green e a Suhai?</summary>
-          <p>A Top Green faz seu atendimento, cotação e apoio durante a contratação. A Suhai é a seguradora responsável pela apólice e pelas coberturas contratadas.</p>
+          <p>A Top Green é a corretora parceira autorizada pela Suhai.<br>A Suhai é a seguradora responsável pela emissão da apólice e coberturas contratadas.</p>
         </details>
       </div>
     </div>
@@ -351,8 +362,7 @@
     <div class="wrap final__inner">
       <span class="ico ico--lg"><i class="ph-fill ph-lock"></i></span>
       <p class="eyebrow eyebrow--green">Cotação de seguro de moto</p>
-      <h2 class="final__title">Veja quanto custa proteger a sua moto <span>contra roubo e furto</span></h2>
-      <p>Informe marca, modelo e ano para receber o valor da cotação pelo WhatsApp.</p>
+      <h2 class="final__title">Veja quanto custa proteger a sua moto</h2>
       <div class="final__ctas">
         <a href="#cotar" class="btn btn--primary"><img src="assets/icon-cotacao.svg" alt="" width="22" height="22"> Cotar seguro da minha moto</a>
       </div>
@@ -388,9 +398,9 @@
       <div class="footer__col">
         <h3>Contato</h3>
         <ul class="footer__contact">
-          <li><i class="ph-fill ph-map-pin"></i> São Paulo Metropolitana, Rio de Janeiro e Minas Gerais</li>
-          <li><i class="ph-fill ph-phone"></i> <span class="pending">a definir</span></li>
-          <li><i class="ph-fill ph-envelope-simple"></i> <span class="pending">a definir</span></li>
+          <li><i class="ph-fill ph-map-pin"></i> Atendimento em todo Brasil</li>
+          <li><i class="ph-fill ph-phone"></i> <a href="tel:+551150814800">(11) 5081-4800</a></li>
+          <li><i class="ph-fill ph-envelope-simple"></i> <a href="mailto:contato@topgreenseg.com.br">contato@topgreenseg.com.br</a></li>
         </ul>
         <a href="#" class="footer__whats" data-whats target="_blank" rel="noopener">
           <i class="ph-fill ph-whatsapp-logo"></i> Quero cotar meu seguro
@@ -399,7 +409,7 @@
     </div>
 
     <div class="footer__bottom">
-      <p>Top Green Seguros · Corretora parceira Suhai · CNPJ <span class="pending">a definir</span> · Registro SUSEP 202102432</p>
+      <p>Top Green Seguros · Corretora parceira Suhai · CNPJ 08.538.364/0001-97</p>
       <p class="footer__credit">Desenvolvido por <a href="https://3ads.com.br" target="_blank" rel="noopener">3ADS</a></p>
     </div>
   </div>
@@ -411,6 +421,6 @@
   <a href="#" class="btn btn--whats-icon" data-whats target="_blank" rel="noopener" aria-label="Quero cotar meu seguro pelo WhatsApp"><i class="ph-fill ph-whatsapp-logo"></i></a>
 </div>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261202-leads"></script>
 </body>
 </html>
